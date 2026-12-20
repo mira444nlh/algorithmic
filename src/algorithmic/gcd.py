@@ -16,4 +16,4 @@ def gcd_iterative(a: int, b: int) -> int:
     _check(a, b)
     while b:
         a, b = b, a % b
-    return a
+    return abs(a)

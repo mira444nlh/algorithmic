@@ -20,6 +20,7 @@ class Stack:
     def peek(self) -> Any:
         if not self._items:
             raise EmptyStackError("peek пустого стека")
+        return self._items[-1]
 
     def __len__(self) -> int:
         return len(self._items)
