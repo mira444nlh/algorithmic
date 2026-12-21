@@ -15,6 +15,15 @@ def test_basic(s, data):
 
 
 @pytest.mark.parametrize("s", SORTS)
+def test_input_not_mutated(s):
+    data = [3, 1, 2, 1]
+    copy = list(data)
+    result = s(data)
+    assert data == copy
+    assert result is not data
+
+
+@pytest.mark.parametrize("s", SORTS)
 def test_accepts_tuple_and_generator(s):
     assert s((3, 1, 2)) == [1, 2, 3]
     assert s(x for x in (3, 1, 2)) == [1, 2, 3]
