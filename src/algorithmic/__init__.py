@@ -1,3 +1,4 @@
+"""Алгоритмический мини-пакет."""
 from .gcd import gcd_iterative, gcd_recursive
 from .generators import (
     many_duplicates,

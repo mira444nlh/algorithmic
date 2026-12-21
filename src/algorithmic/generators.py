@@ -10,21 +10,25 @@ def _check_n(n: int) -> None:
 
 def random_list(n: int, seed: int | None = None,
                 low: int = -10_000, high: int = 10_000) -> list[int]:
+    """Случайный набор (включает отрицательные числа и возможные дубликаты)."""
     _check_n(n)
     rng = random.Random(seed)
     return [rng.randint(low, high) for _ in range(n)]
 
 
 def sorted_list(n: int, seed: int | None = None) -> list[int]:
+    """Отсортированный по возрастанию набор (случайные значения)."""
     return sorted(random_list(n, seed))
 
 
 def reversed_list(n: int, seed: int | None = None) -> list[int]:
+    """Набор, отсортированный по убыванию."""
     return sorted(random_list(n, seed))[::-1]
 
 
 def nearly_sorted(n: int, seed: int | None = None,
                   swap_fraction: float = 0.01) -> list[int]:
+    """Отсортированный набор, в котором случайно переставлены ~swap_fraction*n пар."""
     _check_n(n)
     rng = random.Random(seed)
     data = sorted(random_list(n, seed))
@@ -37,6 +41,7 @@ def nearly_sorted(n: int, seed: int | None = None,
 
 def many_duplicates(n: int, seed: int | None = None,
                     distinct: int = 10) -> list[int]:
+    """Набор, где всего ``distinct`` различных значений."""
     _check_n(n)
     if distinct < 1:
         raise ValueError("distinct должно быть >= 1")

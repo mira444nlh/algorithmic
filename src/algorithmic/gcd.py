@@ -6,6 +6,7 @@ def _check(a, b):
             )
 
 def gcd_recursive(a: int, b: int) -> int:
+    """НОД рекурсивно."""
     _check(a, b)
 
     if b == 0:
@@ -13,6 +14,7 @@ def gcd_recursive(a: int, b: int) -> int:
     return gcd_recursive(b, a%b)
 
 def gcd_iterative(a: int, b: int) -> int:
+    """НОД итеративно."""
     _check(a, b)
     while b:
         a, b = b, a % b

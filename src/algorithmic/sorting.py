@@ -17,6 +17,7 @@ def _prepare(data: Iterable[Any], key: Callable[[Any], Any] | None) -> list[tupl
 
 
 def bubble_sort(data: Iterable[Any], key: Callable[[Any], Any] | None = None) -> list[Any]:
+    """Сортировка пузырьком."""
     pairs = _prepare(data, key)
     n = len(pairs)
     while n > 1:
@@ -49,5 +50,6 @@ def _merge(pairs: list[tuple[Any, Any]]) -> list[tuple[Any, Any]]:
 
 
 def merge_sort(data: Iterable[Any], key: Callable[[Any], Any] | None = None) -> list[Any]:
+    """Сортировка слиянием."""
     pairs = _prepare(data, key)
     return [x for _, x in _merge(pairs)]

@@ -17,6 +17,7 @@ MIN_REPEATS = 5
 
 
 def measure(func: SortFunc, data: Sequence[Any], repeats: int) -> list[float]:
+    """Секунды для каждого из ``repeats`` запусков на независимой копии data."""
     times = []
     for _ in range(repeats):
         copy = list(data)
