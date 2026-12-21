@@ -4,7 +4,6 @@ from typing import Any
 
 class EmptyStackError(IndexError):
     """Попытка pop/peek на пустом стеке."""
-    pass
 
 class Stack:
     def __init__(self, items=()):
